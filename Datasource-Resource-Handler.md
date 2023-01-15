@@ -1,47 +1,142 @@
 # Datasource Resource Handler
 
 The following endpoints are available;
-    // Health??
-    {Method: "GET", Fn: Health, Pattern: MustCompile(`^/$`)},
 
-    // Projects API
-    {Method: "GET", Fn: handler.ListProjects, Pattern: MustCompile(`^_$`)},
-    {Method: "GET", Fn: handler.GetProject, Pattern: MustCompile(`^(` + projectRegexName + `)$`)},
-    {Method: "PUT", Fn: handler.UpdateProject, Pattern: MustCompile(`^(` + projectRegexName + `)$`)},
-    {Method: "DELETE", Fn: handler.DeleteProject, Pattern: MustCompile(`^(` + projectRegexName + `)$`)},
-    {Method: "POST", Fn: handler.RenameProject, Pattern: MustCompile(`^(` + projectRegexName + `)$`)},
+## Health
+Method: "GET"
 
-    // Subsystems API
-    {Method: "GET", Fn: handler.ListSubsystems, Pattern: MustCompile(`^(` + projectRegexName + `)/_$`)},
-    {Method: "GET", Fn: handler.GetSubsystem, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)$`)},
-    {Method: "PUT", Fn: handler.UpdateSubsystem, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)$`)},
-    {Method: "DELETE", Fn: handler.DeleteSubsystem, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)$`)},
-    {Method: "POST", Fn: handler.RenameSubsystem, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)$`)},
+URL: /
 
-    // Datapoint API
-    {Method: "GET", Fn: handler.ListDatapoints, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)/_$`)},
-    {Method: "GET", Fn: handler.GetDatapoint, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)/(` + datapointRegexName + `)$`)},
-    {Method: "PUT", Fn: handler.UpdateDatapoint, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)/(` + datapointRegexName + `)$`)},
-    {Method: "DELETE", Fn: handler.DeleteDatapoint, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)/(` + datapointRegexName + `)$`)},
-    {Method: "POST", Fn: handler.RenameDatapoint, Pattern: MustCompile(`^(` + projectRegexName + `)/(` + subsystemRegexName + `)/(` + datapointRegexName + `)$`)},
+Description: Checks that the API is alive
 
-    // Import API
-    {Method: "POST", Fn: handler.ImportLink2WebFvc1, Pattern: MustCompile(`^/_import/fvc1$`)},
-    {Method: "POST", Fn: handler.ImportTtnv3App, Pattern: MustCompile(`^/_import/ttnv3$`)},
 
-    // Limits API
-    {Method: "GET", Fn: handler.CurrentLimits, Pattern: MustCompile(`^_limits/current$`)},
+## Projects API
 
-    // Plans API
-    {Method: "GET", Fn: handler.ListPlans, Pattern: MustCompile(`^_plans$`)},
-    {Method: "POST", Fn: handler.CheckOut, Pattern: MustCompile(`^_plans/checkout$`)},
-    {Method: "POST", Fn: handler.CheckOutSuccess, Pattern: MustCompile(`^_checkout/success$`)},
-    {Method: "POST", Fn: handler.CheckOutCancelled, Pattern: MustCompile(`^_checkout/cancelled$`)},
+### Lists Projects
+Method: "GET"
 
-    // Organizations API
-    {Method: "GET", Fn: handler.GetOrganization, Pattern: MustCompile(`^_organization$`)},
+URL: /_
 
-## Timeseries Update API
+### Get Project
+Method: "GET"
+
+URL: /[projectName]
+
+### Update Project
 Method: "PUT"
+
+URL: /[projectName]
+
+### Delete Project
+Method: "DELETE"
+
+URL: /[projectName]
+
+### Rename Project
+Method: "POST"
+
+URL: /[projectName]
+
+## Subsystems API
+
+### List Subsystems
+Method: "GET"
+
+URL: /[projectName]/_
+
+### Get Subsystem
+Method: "GET"
+
+URL: /[projectName]/[subsystemName]
+
+### Update Subsystem
+Method: "PUT"
+
+URL: /[projectName]/[subsystemName]
+
+### Delete Subsystem
+Method: "DELETE"
+
+URL: /[projectName]/[subsystemName]
+
+### Rename Subsystem
+Method: "POST"
+
+URL: /[projectName]/[subsystemName]
+
+## Datapoint API
+### List Datapoints
+Method: "GET"
+
+URL: /[projectName]/[subsystemName]/_
+
+### Get Datapoint
+Method: "GET"
+
+URL: /[projectName]/[subsystemName]/[datapointName]
+
+### Update Datapoint
+Method: "PUT"
+
+URL: /[projectName]/[subsystemName]/[datapointName]
+
+### Delete Datapoint
+Method: "DELETE"
+
+URL: /[projectName]/[subsystemName]/[datapointName]
+
+### Rename Datapoint
+Method: "POST"
+
+URL: /[projectName]/[subsystemName]/[datapointName]
+
+## Limits API
+
+### Get Current Limits
+Method: "GET"
+
+URL: /_limits/current
+
+## Plans API
+### List Plans
+Method: "GET"
+
+URL: /_plans
+
+### Checkout
+Method: "POST"
+
+URL: /_plans/checkout
+
+### Checkout Success
+Method: "POST"
+
+URL: /_checkout/success
+
+### Checkout Cancelled
+Method: "POST"
+
+URL: /_checkout/cancelled
+
+## Organizations API
+### Get Organization
+Method: "GET"
+
+URL: /_organization
+
+## Timeseries API
+
+### Update Timeseries Value
+Method: "PUT"
+
 URL: _timeseries/[projectName]/[subsystemName]/[datapointName]
-Body: { "ts": "20220723T14:15:16.012Z", "value": 123.45 }
+
+Body: array of TsPair
+
+Example:
+```json
+[
+    { "ts": "20220723T14:15:16.012Z", "value": 123.45 },
+    { "ts": "20220724T14:15:16.012Z", "value": 109.87 }
+]
+```
