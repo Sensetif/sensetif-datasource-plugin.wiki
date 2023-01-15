@@ -5,135 +5,135 @@ The following endpoints are available;
 ## Health
 **Method**: "GET"
 
-URL: /
+**URL**: /
 
-Description: Checks that the API is alive
+**Description**: Checks that the API is alive
 
 
 ## Projects API
 
 ### Lists Projects
-Method: "GET"
+**Method**: "GET"
 
-URL: /_
+**URL**: /_
 
 ### Get Project
-Method: "GET"
+**Method**: "GET"
 
-URL: /[projectName]
+**URL**: /[projectName]
 
 ### Update Project
-Method: "PUT"
+**Method**: "PUT"
 
-URL: /[projectName]
+**URL**: /[projectName]
 
 ### Delete Project
-Method: "DELETE"
+**Method**: "DELETE"
 
-URL: /[projectName]
+**URL**: /[projectName]
 
 ### Rename Project
-Method: "POST"
+**Method**: "POST"
 
-URL: /[projectName]
+**URL**: /[projectName]
 
 ## Subsystems API
 
 ### List Subsystems
-Method: "GET"
+**Method**: "GET"
 
-URL: /[projectName]/_
+**URL**: /[projectName]/_
 
 ### Get Subsystem
-Method: "GET"
+**Method**: "GET"
 
-URL: /[projectName]/[subsystemName]
+**URL**: /[projectName]/[subsystemName]
 
 ### Update Subsystem
-Method: "PUT"
+**Method**: "PUT"
 
-URL: /[projectName]/[subsystemName]
+**URL**: /[projectName]/[subsystemName]
 
 ### Delete Subsystem
-Method: "DELETE"
+**Method**: "DELETE"
 
-URL: /[projectName]/[subsystemName]
+**URL**: /[projectName]/[subsystemName]
 
 ### Rename Subsystem
-Method: "POST"
+**Method**: "POST"
 
-URL: /[projectName]/[subsystemName]
+**URL**: /[projectName]/[subsystemName]
 
 ## Datapoint API
 ### List Datapoints
-Method: "GET"
+**Method**: "GET"
 
-URL: /[projectName]/[subsystemName]/_
+**URL**: /[projectName]/[subsystemName]/_
 
 ### Get Datapoint
-Method: "GET"
+**Method**: "GET"
 
-URL: /[projectName]/[subsystemName]/[datapointName]
+**URL**: /[projectName]/[subsystemName]/[datapointName]
 
 ### Update Datapoint
-Method: "PUT"
+**Method**: "PUT"
 
-URL: /[projectName]/[subsystemName]/[datapointName]
+**URL**: /[projectName]/[subsystemName]/[datapointName]
 
 ### Delete Datapoint
-Method: "DELETE"
+**Method**: "DELETE"
 
-URL: /[projectName]/[subsystemName]/[datapointName]
+**URL**: /[projectName]/[subsystemName]/[datapointName]
 
 ### Rename Datapoint
-Method: "POST"
+**Method**: "POST"
 
-URL: /[projectName]/[subsystemName]/[datapointName]
+**URL**: /[projectName]/[subsystemName]/[datapointName]
 
 ## Limits API
 
 ### Get Current Limits
-Method: "GET"
+**Method**: "GET"
 
-URL: /_limits/current
+**URL**: /_limits/current
 
 ## Plans API
 ### List Plans
-Method: "GET"
+**Method**: "GET"
 
-URL: /_plans
+**URL**: /_plans
 
 ### Checkout
-Method: "POST"
+**Method**: "POST"
 
-URL: /_plans/checkout
+**URL**: /_plans/checkout
 
 ### Checkout Success
-Method: "POST"
+**Method**: "POST"
 
-URL: /_checkout/success
+**URL**: /_checkout/success
 
 ### Checkout Cancelled
-Method: "POST"
+**Method**: "POST"
 
-URL: /_checkout/cancelled
+**URL**: /_checkout/cancelled
 
 ## Organizations API
 ### Get Organization
-Method: "GET"
+**Method**: "GET"
 
-URL: /_organization
+**URL**: /_organization
 
 ## Timeseries API
 
 ### Update Timeseries Value
-Method: "PUT"
+**Method**: "PUT"
 
-URL: /_timeseries/[projectName]/[subsystemName]/[datapointName]
+**URL**: /_timeseries/[projectName]/[subsystemName]/[datapointName]
 
-Body: array of TsPair
+**Body**: array of TsPair
 
-Body Example:
+**Body Example**:
 ```json
 [
     { "ts": "20220723T14:15:16.012Z", "value": 123.45 },
