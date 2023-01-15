@@ -3,7 +3,7 @@
 The following endpoints are available;
 
 ## Health
-Method: "GET"
+**Method**: "GET"
 
 URL: /
 
