@@ -129,11 +129,11 @@ URL: /_organization
 ### Update Timeseries Value
 Method: "PUT"
 
-URL: _timeseries/[projectName]/[subsystemName]/[datapointName]
+URL: /_timeseries/[projectName]/[subsystemName]/[datapointName]
 
 Body: array of TsPair
 
-Example:
+Body Example:
 ```json
 [
     { "ts": "20220723T14:15:16.012Z", "value": 123.45 },
